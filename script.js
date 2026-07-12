@@ -78,7 +78,7 @@ window.addEventListener('scroll', () => {
 // 1. Créez un compte gratuit sur https://formspree.io
 // 2. Créez un formulaire, copiez son ID (ex: xrgpqjkw)
 // 3. Remplacez la valeur ci-dessous par : https://formspree.io/f/VOTRE_ID
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/VOTRE_ID';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xrgpqjkw';
 
 const form = document.getElementById('contactForm');
 const status = document.getElementById('formStatus');
