@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdouroihmane Saidali — Développeur & Étudiant en Génie Logiciel</title>
+<meta name="description" content="Portfolio d'Abdouroihmane Saidali, étudiant en Licence 2 Génie Logiciel — Python, Java, WordPress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#accueil" class="nav__brand">
+      <span class="nav__brand-mark">AS</span>
+      <span class="nav__brand-name">Saidali</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#apropos"><span class="tag-num">01</span>À propos</a>
+      <a href="#competences"><span class="tag-num">02</span>Compétences</a>
+      <a href="#projets"><span class="tag-num">03</span>Projets</a>
+      <a href="#contact"><span class="tag-num">04</span>Contact</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="accueil">
+    <div class="hero__weave" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="terminal" id="terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dot"></span>
+          <span class="terminal__dot"></span>
+          <span class="terminal__dot"></span>
+          <span class="terminal__path">saidali@daara — zsh</span>
+        </div>
+        <div class="terminal__body">
+          <p class="terminal__line">
+            <span class="terminal__prompt">saidali@daara</span><span class="terminal__colon">:~$</span>
+            <span id="typedCmd" class="terminal__typed"></span><span class="terminal__cursor" id="cursor">▌</span>
+          </p>
+          <div class="terminal__output" id="terminalOutput" hidden>
+            <p><span class="k">nom</span>        : Abdouroihmane Saidali</p>
+            <p><span class="k">statut</span>     : Licence 2 — Génie Logiciel</p>
+            <p><span class="k">stack</span>      : Python · Java · HTML/CSS/JS · WordPress</p>
+            <p><span class="k">projets</span>      : gestion-daara <span class="dim">(Python & Java)</span>, technova <span class="dim">(WordPress)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__text">
+        <p class="eyebrow">Portfolio — Génie Logiciel</p>
+        <h1 class="hero__title">Abdouroihmane<br><em>Saidali</em></h1>
+        <p class="hero__subtitle">Étudiant en Licence 2 Génie Logiciel. Je conçois des programmes en <strong>Python</strong> et <strong>Java</strong>, et je crée des sites avec <strong>WordPress</strong> et le trio <strong>HTML / CSS / JS</strong>.</p>
+        <div class="hero__actions">
+          <a href="#projets" class="btn btn--primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn--ghost">Me contacter</a>
+        </div>
+      </div>
+    </div>
+    <a href="#apropos" class="scroll-cue" aria-label="Défiler vers la section suivante"><span></span></a>
+  </section>
+
+  <!-- ================= A PROPOS ================= -->
+  <section class="section section--sand" id="apropos">
+    <div class="section__inner">
+      <p class="section__eyebrow"><span class="tag-num">01</span> À propos</p>
+      <div class="about">
+        <h2 class="section__title">Construire des outils qui rendent service.</h2>
+        <p class="about__text">
+          Je suis en 2ᵉ année de Licence Génie Logiciel, et j'aime partir d'un besoin réel plutôt que d'un exercice
+          abstrait. Mon projet phare, <strong>Gestion Daara</strong>, est né de ce réflexe : aider un daara — une école
+          coranique — à mieux suivre ses élèves, leurs paiements et leur emploi du temps. Je l'ai d'abord construit
+          en Python, puis entièrement réécrit en Java pour comparer les deux approches et solidifier ma compréhension
+          de la programmation orientée objet.
+        </p>
+        <p class="about__text">
+          En dehors des cours, je conçois aussi des sites web avec <strong>WordPress</strong>, et je code des interfaces
+          sur-mesure en HTML, CSS et JavaScript — comme celle que vous regardez en ce moment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPETENCES ================= -->
+  <section class="section" id="competences">
+    <div class="section__inner">
+      <p class="section__eyebrow"><span class="tag-num">02</span> Compétences</p>
+      <h2 class="section__title">Ce que je sais construire.</h2>
+
+      <div class="skills">
+        <article class="skill-card">
+          <p class="skill-card__lang">.py</p>
+          <h3>Python</h3>
+          <p>Logique métier, structures de données, scripts et applications de gestion — dont Gestion Daara.</p>
+        </article>
+
+        <article class="skill-card">
+          <p class="skill-card__lang">.java</p>
+          <h3>Java</h3>
+          <p>Programmation orientée objet, architecture de classes, réécriture de Gestion Daara en Java.</p>
+        </article>
+
+        <article class="skill-card">
+          <p class="skill-card__lang">wp</p>
+          <h3>WordPress</h3>
+          <p>Création de sites web complets : thèmes, pages, mise en forme et publication de contenu.</p>
+        </article>
+
+        <article class="skill-card">
+          <p class="skill-card__lang">&lt;/&gt;</p>
+          <h3>HTML · CSS · JS</h3>
+          <p>Sites et interfaces sur-mesure, du balisage à l'interactivité, comme ce portfolio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETS ================= -->
+  <section class="section section--indigo" id="projets">
+    <div class="section__inner">
+      <p class="section__eyebrow section__eyebrow--light"><span class="tag-num">03</span> Projets</p>
+      <h2 class="section__title section__title--light">Du code métier au site en ligne.</h2>
+      <p class="section__lead">
+        Gestion Daara résolu deux fois — en Python puis en Java — et une boutique WordPress menée jusqu'à sa mise en ligne.
+      </p>
+
+      <div class="projects">
+        <article class="slate">
+          <div class="slate__head">
+            <span class="slate__index">v1</span>
+            <span class="slate__lang">Python</span>
+          </div>
+          <h3 class="slate__title">Gestion Daara — Édition Python</h3>
+          <p class="slate__desc">
+            Application de gestion pour un daara : inscription des élèves, suivi des paiements et organisation de
+            l'emploi du temps, pensée pour être simple à utiliser au quotidien.
+          </p>
+          <ul class="slate__tags">
+            <li>Python</li>
+            <li>POO</li>
+            <li>Gestion de données</li>
+          </ul>
+          <div class="slate__links">
+            <!-- Remplacez href="#" par le lien vers votre dépôt GitHub -->
+            <a href="#" class="slate__link">Code source ↗</a>
+          </div>
+        </article>
+
+        <article class="slate">
+          <div class="slate__head">
+            <span class="slate__index">v2</span>
+            <span class="slate__lang">Java</span>
+          </div>
+          <h3 class="slate__title">Gestion Daara — Édition Java</h3>
+          <p class="slate__desc">
+            Réécriture complète du même système en Java, avec une architecture orientée objet plus stricte —
+            l'occasion de comparer les deux langages sur un même cas concret.
+          </p>
+          <ul class="slate__tags">
+            <li>Java</li>
+            <li>POO</li>
+            <li>Architecture logicielle</li>
+          </ul>
+          <div class="slate__links">
+            <!-- Remplacez href="#" par le lien vers votre dépôt GitHub -->
+            <a href="#" class="slate__link">Code source ↗</a>
+          </div>
+        </article>
+
+        <article class="slate">
+          <div class="slate__head">
+            <span class="slate__index">v1</span>
+            <span class="slate__lang">WordPress</span>
+          </div>
+          <h3 class="slate__title">Technova — Boutique en ligne</h3>
+          <p class="slate__desc">
+            Site e-commerce construit sous WordPress : mise en place de la boutique, des pages produits et de la
+            présentation de la marque, du choix du thème à la mise en ligne.
+            <!-- Complétez avec les détails propres à votre boutique : produits vendus, plugin e-commerce utilisé, etc. -->
+          </p>
+          <ul class="slate__tags">
+            <li>WordPress</li>
+            <li>E-commerce</li>
+            <li>Mise en ligne</li>
+          </ul>
+          <div class="slate__links">
+            <a href="https://tecnovaa.infinityfreeapp.com/" class="slate__link" target="_blank" rel="noopener">Voir le site ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section--sand" id="contact">
+    <div class="section__inner">
+      <p class="section__eyebrow"><span class="tag-num">04</span> Contact</p>
+      <h2 class="section__title">Discutons de votre projet.</h2>
+      <p class="section__lead">Étudiant, ouvert aux stages, aux petites missions web et aux collaborations.</p>
+
+      <div class="contact">
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+            <span class="field__error" id="nameError"></span>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+            <span class="field__error" id="emailError"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Parlez-moi de votre projet…" required></textarea>
+            <span class="field__error" id="messageError"></span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Envoyer le message</button>
+          <p class="contact__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="contact__info">
+          <p class="contact__label">Coordonnées</p>
+          <!-- Remplacez ces valeurs par vos vraies coordonnées -->
+          <a href="mailto:abdouroihmane.saidali@example.com" class="contact__item">abdouroihmane.saidali@example.com</a>
+          <span class="contact__item">Dakar, Sénégal</span>
+          <div class="contact__socials">
+            <a href="#" aria-label="GitHub">GitHub</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Abdouroihmane Saidali — Fait à la main avec HTML, CSS &amp; JS.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
