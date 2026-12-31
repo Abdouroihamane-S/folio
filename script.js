@@ -70,7 +70,9 @@ if('IntersectionObserver' in window){
 
 /* ---------- Sticky nav shadow on scroll ---------- */
 const nav = document.getElementById('nav');
+const toTop = document.getElementById('toTop');
 window.addEventListener('scroll', () => {
+  toTop.classList.toggle('is-shown', window.scrollY > 500);
   nav.style.boxShadow = window.scrollY > 8 ? '0 6px 24px -12px rgba(0,0,0,.25)' : 'none';
 });
 
@@ -104,7 +106,8 @@ function validateField(key){
   }
 
   error.textContent = message;
-  input.style.borderColor = message ? '#b03a2e' : '';
+  input.setAttribute('aria-invalid', String(!!message));
+  input.style.borderColor = message ? 'var(--err)' : '';
   return !message;
 }
 
@@ -119,13 +122,13 @@ form.addEventListener('submit', async (e) => {
 
   if(!allValid){
     status.textContent = 'Merci de corriger les champs indiqués.';
-    status.style.color = '#b03a2e';
+    status.style.color = 'var(--err)';
     return;
   }
 
   if(FORMSPREE_ENDPOINT.includes('VOTRE_ID')){
     status.textContent = 'Formulaire non connecté : ajoutez votre ID Formspree dans script.js.';
-    status.style.color = '#b03a2e';
+    status.style.color = 'var(--err)';
     return;
   }
 
@@ -142,17 +145,42 @@ form.addEventListener('submit', async (e) => {
 
     if(response.ok){
       status.textContent = 'Message envoyé — merci, je vous réponds bientôt !';
-      status.style.color = '#24504f';
+      status.style.color = 'var(--ok)';
       form.reset();
     } else {
       status.textContent = 'Erreur lors de l\'envoi. Réessayez dans un instant.';
-      status.style.color = '#b03a2e';
+      status.style.color = 'var(--err)';
     }
   } catch(err){
     status.textContent = 'Erreur réseau. Vérifiez votre connexion et réessayez.';
-    status.style.color = '#b03a2e';
+    status.style.color = 'var(--err)';
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Envoyer le message';
   }
+});
+
+/* ---------- Thème clair / sombre ---------- */
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+
+/* ---------- Images facultatives : le visuel de secours reste si le fichier manque ---------- */
+document.querySelectorAll('.avatar img, .cover img').forEach(img => {
+  if (img.complete && !img.naturalWidth) img.remove();
+  else img.addEventListener('error', () => img.remove());
+});
+
+/* ---------- Lien actif + fermeture du menu avec Échap ---------- */
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) navLinks.querySelectorAll('a').forEach(a =>
+      a.classList.toggle('is-active', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && navLinks.classList.contains('is-open')) { navToggle.click(); navToggle.focus(); }
 });
